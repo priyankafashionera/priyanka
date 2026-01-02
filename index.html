@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Priyanka Fashion Era | Premium Boutique</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-gold: #c5a059;
+      --primary-gold-hover: #a4813c;
+      --dark-text: #212529;
+      --light-bg: #f8f9fa;
+      --brand-dark: #111111;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: transparent;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      font-size: 1.5rem;
+      color: var(--primary-gold) !important;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 0 15px !important;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-gold) !important;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 50%;
+      background-color: var(--primary-gold);
+      transition: width 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 80%;
+    }
+
+    .navbar.scrolled {
+      background: rgba(17, 17, 17, 0.95);
+      padding: 10px 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)),
+                  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+    .hero .lead {
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background-color: var(--primary-gold);
+      color: #fff;
+      border: none;
+      padding: 12px 35px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background-color: var(--primary-gold-hover);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark-text);
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--primary-gold);
+      margin: 15px auto 0;
+    }
+
+    .section-subtitle {
+      color: #777;
+      max-width: 650px;
+      margin: 0 auto 50px;
+      font-style: italic;
+    }
+
+    /* Cards */
+    .service-card {
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      padding: 40px 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border-bottom: 3px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border-bottom: 3px solid var(--primary-gold);
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: var(--primary-gold);
+      margin-bottom: 20px;
+    }
+
+    /* Gallery */
+    .gallery img {
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* About Section */
+    .about-img {
+      border-radius: 8px;
+      box-shadow: 20px 20px 0 var(--primary-gold);
+    }
+
+    /* Social Bar Icons */
+    .social-bar-icon {
+      font-size: 2.5rem;
+      transition: all 0.3s;
+    }
+    .social-bar-icon:hover {
+      transform: translateY(-5px);
+    }
+    /* Brand Colors */
+    .social-bar-icon .bi-instagram { color: #E1306C; }
+    .social-bar-icon .bi-facebook { color: #1877F2; }
+    .social-bar-icon .bi-youtube { color: #FF0000; }
+    .social-bar-icon .bi-whatsapp { color: #25D366; }
+
+    /* WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      z-index: 999;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-dark);
+      color: #888;
+      padding-top: 60px;
+      padding-bottom: 30px;
+    }
+    footer h5 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    footer .social-links a {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    /* Footer Hover Colors */
+    footer .social-links a.insta:hover { background: #E1306C; }
+    footer .social-links a.fb:hover { background: #1877F2; }
+    footer .social-links a.yt:hover { background: #FF0000; }
+
+    footer hr {
+      border-color: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="https://scontent-del3-1.xx.fbcdn.net/v/t39.30808-6/582276279_122097455049126803_6996831911291447817_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=qlYhOnLTM0UQ7kNvwFB9qAM&_nc_oc=Adm4BTS2olTrdbt2rWtp1vWlIwLCBGpL3WKp1GNk9MEGYZLNq2IBRoukz1-ihAG1PhA&_nc_zt=23&_nc_ht=scontent-del3-1.xx&_nc_gid=-qCgaMgQK8rYwZrU2xzyNA&oh=00_AfqwNP5N2lChXY2paTiOiFkKTwlhoAwNA0RCRvtJaYHYrw&oe=695C77A4" alt="Logo" class="rounded-circle me-2" style="width: 50px; height: 50px; object-fit: cover; border: 2px solid var(--primary-gold);">
+      Priyanka Fashion Era
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero text-center" id="home">
+  <div class="container">
+    <h1 class="display-3" data-aos="fade-up">Luxury Fashion for Every Occasion</h1>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">Designer Ethnic Wear • Bridal • Party & Custom Stitching</p>
+    <a href="#contact" class="btn btn-gold rounded-pill mt-4" data-aos="fade-up" data-aos-delay="400">Book an Appointment</a>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5">
+  <div class="container">
+    <!-- Social Media Bar -->
+    <div class="text-center mb-5" data-aos="fade-in">
+      <h5 class="text-uppercase text-muted mb-3" style="letter-spacing: 2px;">Follow Our Latest Trends</h5>
+      <div class="d-flex justify-content-center gap-4">
+        <a href="https://www.instagram.com/priyanka_fashion_era_" target="_blank" class="social-bar-icon"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61583804101614" target="_blank" class="social-bar-icon"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.youtube.com/@priyankafashionera" target="_blank" class="social-bar-icon"><i class="bi bi-youtube"></i></a>
+        <a href="https://wa.me/918882351567" target="_blank" class="social-bar-icon"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&q=80" class="img-fluid about-img" alt="About Boutique">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="section-title text-start mb-4">About Our Boutique</h2>
+        <p class="lead text-muted">Where tradition meets contemporary elegance.</p>
+        <p>At Priyanka Fashion Era, we believe that every outfit tells a story. Established with a passion for high-quality craftsmanship and unique designs, we bring you a curated collection of ethnic and modern wear.</p>
+        <p>Whether it's your wedding day or a festive celebration, our custom stitching and designer collections ensure you look your absolute best.</p>
+        <div class="mt-4">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+            <span>Premium Fabric Selection</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+            <span>Expert Tailoring & Fitting</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+            <span>Exclusive Bridal Designs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-5" style="background-color: var(--light-bg);">
+  <div class="container">
+    <h2 class="section-title text-center" data-aos="fade-up">Our Services</h2>
+    <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">Premium boutique services tailored to your style</p>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card text-center h-100">
+          <i class="bi bi-gem service-icon"></i>
+          <h5 class="mt-3">Designer Wear</h5>
+          <p>Exclusive ethnic and modern designs for every occasion.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card text-center h-100">
+          <i class="bi bi-scissors service-icon"></i>
+          <h5 class="mt-3">Custom Stitching</h5>
+          <p>Perfect fit tailoring designed specially for you.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-card text-center h-100">
+          <i class="bi bi-heart service-icon"></i>
+          <h5 class="mt-3">Bridal Collection</h5>
+          <p>Luxury bridal outfits crafted with elegance and detail.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center" data-aos="fade-up">Our Collection</h2>
+    <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="100">A glimpse of our latest designs</p>
+    <div class="row g-4 gallery">
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80" class="img-fluid" alt="Indian Saree Design">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&q=80" class="img-fluid" alt="Designer Lehenga">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="400">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1760287364328-e30221615f2e?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aW5kaWFuJTIwYm91dGlxdWUlMjBkcmVzc3xlbnwwfHwwfHx8MA%3D%3D" class="img-fluid" alt="Bridal Wear">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="500">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1742800786544-e935375035e3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGluZGlhbiUyMGJvdXRpcXVlJTIwZHJlc3N8ZW58MHx8MHx8fDA%3D" class="img-fluid" alt="Traditional Ethnic Wear">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="600">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80" class="img-fluid" alt="Salwar Suit">
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4" data-aos="zoom-in" data-aos-delay="700">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&q=80" class="img-fluid" alt="Indian Fashion Details">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5" style="background-color: var(--light-bg);">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="section-title text-start">Get In Touch</h2>
+        <p class="mb-4">Have a question or want to book an appointment? Send us a message!</p>
+        <form class="bg-white p-4 rounded-3 shadow-sm" onsubmit="sendToWhatsapp(event)">
+          <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your Email</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea id="message" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold w-100"><i class="bi bi-whatsapp me-2"></i>Send via WhatsApp</button>
+        </form>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="section-title text-start">Visit Our Boutique</h2>
+        <p class="mb-4">Experience luxury firsthand at our store.</p>
+        
+        <div class="d-flex mb-4">
+          <div class="me-3"><i class="bi bi-geo-alt-fill fs-4 text-warning"></i></div>
+          <div>
+            <h5 class="mb-1">Address</h5>
+            <p class="text-muted mb-0">H.no 26 Gali No 2, Defence Block, Dheeraj Nagar fbd - 121003 (H.R)</p>
+          </div>
+        </div>
+        
+        <div class="d-flex mb-4">
+          <div class="me-3"><i class="bi bi-telephone-fill fs-4 text-warning"></i></div>
+          <div>
+            <h5 class="mb-1">Phone</h5>
+            <p class="text-muted mb-0">+91 8882351567 , +91 9999306918</p>
+          </div>
+        </div>
+
+        <div class="d-flex mb-4">
+          <div class="me-3"><i class="bi bi-envelope-fill fs-4 text-warning"></i></div>
+          <div>
+            <h5 class="mb-1">Email</h5>
+            <p class="text-muted mb-0">contact@priyankafashionera.com</p>
+          </div>
+        </div>
+
+        <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm">
+          <iframe src="https://maps.google.com/maps?q=28.450653,77.327785&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+        </div>
+        <div class="mt-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=28.450653,77.327785" target="_blank" class="text-decoration-none small text-muted"><i class="bi bi-geo-alt me-1"></i>Open Exact Location in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center text-lg-start">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <img src="https://scontent-del3-1.xx.fbcdn.net/v/t39.30808-6/582276279_122097455049126803_6996831911291447817_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=qlYhOnLTM0UQ7kNvwFB9qAM&_nc_oc=Adm4BTS2olTrdbt2rWtp1vWlIwLCBGpL3WKp1GNk9MEGYZLNq2IBRoukz1-ihAG1PhA&_nc_zt=23&_nc_ht=scontent-del3-1.xx&_nc_gid=-qCgaMgQK8rYwZrU2xzyNA&oh=00_AfqwNP5N2lChXY2paTiOiFkKTwlhoAwNA0RCRvtJaYHYrw&oe=695C77A4" alt="Logo" class="mb-3 rounded-circle" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--primary-gold);">
+        <h5 class="text-uppercase mb-4">Priyanka Fashion Era</h5>
+        <p>Your destination for premium ethnic and bridal wear. We craft elegance with every stitch.</p>
+      </div>
+      <div class="col-lg-4">
+        <h5 class="text-uppercase mb-4">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#about" class="text-decoration-none text-secondary">About Us</a></li>
+          <li class="mb-2"><a href="#services" class="text-decoration-none text-secondary">Services</a></li>
+          <li class="mb-2"><a href="#gallery" class="text-decoration-none text-secondary">Gallery</a></li>
+          <li class="mb-2"><a href="#contact" class="text-decoration-none text-secondary">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h5 class="text-uppercase mb-4">Follow Us</h5>
+        <div class="social-links">
+          <a href="https://www.instagram.com/priyanka_fashion_era_" target="_blank" class="insta"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61583804101614" target="_blank" class="fb"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.youtube.com/@priyankafashionera" target="_blank" class="yt"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="text-center">
+      <p class="mb-0">© 2026 Priyanka Fashion Era. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919711901207" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS Animation JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+
+  // Navbar Scroll Effect
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      document.querySelector('.navbar').classList.add('scrolled');
+    } else {
+      document.querySelector('.navbar').classList.remove('scrolled');
+    }
+  });
+
+  function sendToWhatsapp(e) {
+    e.preventDefault();
+    
+    var name = document.getElementById('name').value;
+    var email = document.getElementById('email').value;
+    var message = document.getElementById('message').value;
+    
+    var phoneNumber = "918882351567";
+    
+    var text = "Hello, I have Some Query.\n\n*Name:* " + name + "\n*Email:* " + email + "\n*Message:* " + message;
+    
+    var url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(text);
+    
+    window.open(url, '_blank').focus();
+  }
+</script>
+</body>
+</html>
